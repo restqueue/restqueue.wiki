@@ -73,6 +73,6 @@ The default scale is 0 to 100 but you can use any integer as it is relative to o
 
 In order to make the sequencer type of channel work as it should, you need to assign a sequence id to the messages as they are POSTed to the channel. To do this you should use the following custom header:
 
-x-restqueue-message-sequence:7
+ x-restqueue-message-sequence:7
 
 which means this is the 7th message and it should only be shown when the value for the channel next message sequence is set to 7.
