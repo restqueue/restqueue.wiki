@@ -15,11 +15,11 @@ using the following mandatory http header:
 and the following optional headers:
 
  x-restqueue-message-creator:{name or id to identify the message creator}
- x-restqueue-message-batchkey:{batch key for the message (see section on batching) eg. 'Batch_01:1/2'}
- x-restqueue-message-delay:{amount to delay the message eg. '600' for 600 seconds or '1d:2h:10m' for 1 day, 2 hours and 10 minutes (see section on delaying)}
- x-restqueue-message-delay-until:{explicit delay-until date (see section on delaying)}
- x-restqueue-message-priority:{integer priority (see the section on prioritising)}
- x-restqueue-message-sequence:{integer sequence number (see the section on sequencing)}
+ x-restqueue-message-batchkey:{batch key for the message eg. 'Batch_01:1/2'}
+ x-restqueue-message-delay:{amount to delay the message eg. '600' or '1d:2h:10m'}
+ x-restqueue-message-delay-until:{explicit delay-until date}
+ x-restqueue-message-priority:{integer priority}
+ x-restqueue-message-sequence:{integer sequence number}
  x-restqueue-return-addresses:{a return address for the sender eg. 'EMAIL:bob@messagesenders.org'}
 
 Once this is sent, you should get a http response code of 201 for 'created' and a http header for the Location of the new message.
