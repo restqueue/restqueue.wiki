@@ -15,7 +15,7 @@ Of these, only email and log file have been implemented. The others are set as p
 
 Once you have an address, you PUT a request to:
 
-<pre>http://{serverip}:{serverport}/channels/1.0/{channelName}/registration/messagelisteners/{listenerId}</pre>
+http://{serverip}:{serverport}/channels/1.0/{channelName}/registration/messagelisteners/{listenerId}
 
 with the custom header of:
 
