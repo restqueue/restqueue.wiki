@@ -8,7 +8,6 @@ POST the serialised version of the message contents to:
 
  http://{serverip}:{serverport}/channels/1.0/myMessagesQueue/entries
 
-
 using the following mandatory http header:
 
  Content-Type:(application/xml or application/json)
@@ -36,7 +35,6 @@ which is message 1 of 2 in batch 'Batch01'
 
 Then simply use the custom http header x-restqueue-message-batchkey as the following example shows:
 
-
  x-restqueue-message-batchkey:Batch01:1/2
 
 
@@ -56,7 +54,6 @@ You can use Years (y), Months (M), Weeks (w), days (d), hours (h), minutes (m) a
 Also you can specify the delay-until date precisely (in [http://tools.ietf.org/html/rfc2822 RFC2822] format), for example:
 
  x-restqueue-message-delay-until:Fri, 29 Nov 2013 21:33:09 GMT
-
 
 
 ==Prioritising==
