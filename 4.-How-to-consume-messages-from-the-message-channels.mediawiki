@@ -25,7 +25,7 @@ or if you want just messages of a specific priority, use:
 
  http://{serverip}:{serverport}/channels/1.0/{channelName}/entries/priority/{priorityGroup}
 
-alternatively if you want just messages that have not already been assigned (or reserved) by a message consumer, use:
+alternatively if you want just messages that have not already been assigned to (or reserved by) by a message consumer, use:
 
  http://{serverip}:{serverport}/channels/1.0/{channelName}/entries/unreserved
 
