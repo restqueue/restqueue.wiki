@@ -23,7 +23,7 @@ If you want just the messages that are contained within a specific batch, use th
 
 or if you want just messages of a specific priority, use:
 
-```http://{serverip}:{serverport}/channels/1.0/{channelName}/entries/priority/{priorityGroup}```
+ http://{serverip}:{serverport}/channels/1.0/{channelName}/entries/priority/{priorityGroup}
 
 alternatively if you want just messages that have not already been assigned to (or reserved by) by a message consumer, use:
 
