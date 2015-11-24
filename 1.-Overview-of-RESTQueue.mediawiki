@@ -20,10 +20,10 @@ The server (or servers, as there can be many configured to run on the same physi
 
 There are a number of different types of channels you can set up using the framework: 
 
- * Queue
- * Stack
- * Pool
- * Sequencer 
+* Queue
+* Stack
+* Pool
+* Sequencer 
 
 The Queue is a basic first-in-first-out queue. 
 
