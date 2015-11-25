@@ -13,7 +13,6 @@ Go to the 'Code' link above right (which looks like &lt;&gt;), and then browse t
 * The RESTQueue framework library (contains all you need to run the server and to write Java messaging client code easily)
  RestQueueLib-{major}.{minor}-jar-with-dependencies.jar
 
-To download the jar files, select them in turn from the git repository and then click on 'View raw file' in the bottom right to download them.
 
 ==Building the server==
 
