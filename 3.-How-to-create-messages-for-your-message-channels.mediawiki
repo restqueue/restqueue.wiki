@@ -64,7 +64,18 @@ To prioritise a message you just need to provide the following custom http heade
 
 for a priority of 80
 
-The default scale is 0 to 100 but you can use any integer as it is relative to other messages. The channel administrator can set the priority settings, but the defaults are 0-33 is priorityGroup=low, 34-66 is priorityGroup=medium and 67-100 is priorityGroup=high.
+The default scale is 0 to 100 but you can use any integer as it is relative to other messages. The channel administrator can set the priority settings, but the defaults are as follows:
+
+{|
+|-
+! scope="col" |low
+! scope="col" |medium
+! scope="col" |high
+|-
+|0 to 32||33 to 65||66 and above
+|}
+
+eg. 0-32 inclusive is priorityGroup=low.
 
 ==Sequencing==
 
