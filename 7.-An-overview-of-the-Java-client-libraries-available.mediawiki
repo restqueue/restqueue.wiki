@@ -12,7 +12,7 @@ There is currently one library that is to be used by software that has the role 
 ===Basic Message Sender===
 
 The BasicMessageSender class has all the functionality that you need to send messages into the channel. Example code to use this class is shown below:
-<pre style="overflow:auto; width:auto;">
+<pre>
  package your.own.package;
 
  import com.restqueue.framework.client.common.messageheaders.CustomHeaders;
