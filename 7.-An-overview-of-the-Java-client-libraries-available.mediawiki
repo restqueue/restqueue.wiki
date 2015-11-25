@@ -133,7 +133,7 @@ The AbstractPollingMessageConsumer abstract class is a polling message consumer 
 
 When you have the server running on the default setting to allow conditional GETs, the output looks like it runs just once (until you change the contents of the channel). Watching the server log will show you the conditional requests coming in.
 
-
+<pre>
 package your.own.package;
 
 import com.restqueue.framework.client.entrywrappers.EntrySummary;
@@ -148,32 +148,32 @@ import java.util.List;
  */
 public class PollingClient extends AbstractPollingMessageConsumer {
 
-    public static void main(String[] args) throws InterruptedException {
-        final PollingClient pollingClient = new PollingClient();
-        pollingClient.poll();
-    }
+  public static void main(String[] args) throws InterruptedException {
+      final PollingClient pollingClient = new PollingClient();
+      pollingClient.poll();
+  }
 
-    private void poll() throws InterruptedException {
-        setChannelEndpoint("/channels/1.0/complaintStack");
-        setServerPort(9998);
-        setPollingFrequencyInSeconds(5);
-        startPolling();
-    }
+  private void poll() throws InterruptedException {
+      setChannelEndpoint("/channels/1.0/complaintStack");
+      setServerPort(9998);
+      setPollingFrequencyInSeconds(5);
+      startPolling();
+  }
 
-    @Override
-    public void processMessages(List<EntrySummary> entrySummaryList) {
-        int noAssigned = 0;
-        for (EntrySummary entrySummary : entrySummaryList) {
-            if (entrySummary.getMessageConsumerId() != null && !entrySummary.getMessageConsumerId().isEmpty()) {
-                noAssigned++;
-            }
-        }
-        System.out.println("Number of messages:"+entrySummaryList.size()+", assigned:" + noAssigned);
-
-    }
+  @Override
+  public void processMessages(List<EntrySummary> entrySummaryList) {
+      int noAssigned = 0;
+      for (EntrySummary entrySummary : entrySummaryList) {
+          if (entrySummary.getMessageConsumerId() != null && 
+                  !entrySummary.getMessageConsumerId().isEmpty()) {
+              noAssigned++;
+          }
+      }
+      System.out.println("Number of messages:"+entrySummaryList.size()+
+              ", assigned:" + noAssigned);
+   }
 }
-
-
+</pre>
 
 
 ==Server Admin and Config Libraries==
