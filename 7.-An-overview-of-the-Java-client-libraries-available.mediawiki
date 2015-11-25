@@ -85,13 +85,15 @@ import java.util.List;
  * Time: 21:05
  */
 public class Retrieve {
-  public static void main(String[] args) throws IOException, ChannelClientException {
+  public static void main(String[] args) throws IOException, 
+          ChannelClientException {
       final Retrieve retrieve = new Retrieve();
       retrieve.retrieve();
   }
 
   private void retrieve(){
-      final BasicMessageConsumer basicMessageConsumer = new BasicMessageConsumer();
+      final BasicMessageConsumer basicMessageConsumer = 
+              new BasicMessageConsumer();
       basicMessageConsumer.setChannelEndpoint("/channels/1.0/complaintStack");
       basicMessageConsumer.setServerIpAddress("localhost");
       basicMessageConsumer.setServerPort(9998);
