@@ -162,7 +162,9 @@ In order to be able to group the messages on the channel by priority, you need t
 
 {|
 |-
-|low||medium||high
+! scope="col" |low
+! scope="col" |medium
+! scope="col" |high
 |-
 |0 to 32||33 to 65||66 and above
 |}
@@ -182,8 +184,16 @@ So, for example, if you wanted to add a new band and you just had the defaults s
  http://localhost:9998/channels/1.0/myMessagesQueue/state/prioritySettings/very_high
 
 After this action, the groups would look like this:
- || *low* || *medium* || *high* || *very_high* ||
- ||0 to 32||33 to 65||66 to 79||80 and above||
+
+{|
+|-
+! scope="col" |low
+! scope="col" |medium
+! scope="col" |high
+! scope="col" |very_high
+|-
+|0 to 32||33 to 65||66 to 79||80 and above
+|}
 
 If you wanted to change the setting for medium to 25, you would PUT the value 25 in the body to
 
@@ -191,8 +201,15 @@ If you wanted to change the setting for medium to 25, you would PUT the value 25
 
 and then the settings would look like:
 
- || *low* || *medium* || *high*|| *very_high* ||
- ||0 to 24||25 to 65||66 to 79||80 and above||
+{|
+|-
+! scope="col" |low
+! scope="col" |medium
+! scope="col" |high
+! scope="col" |very_high
+|-
+|0 to 24||25 to 65||66 to 79||80 and above
+|}
 
 If you wanted to remove a priority group, you would send a DELETE to
 
@@ -204,8 +221,14 @@ so that (for example) if you felt that for some reason 'high' was no longer need
 
 after this, the settings would look like:
 
- || *low* || *medium* || *very_high* ||
- ||0 to 24||25 to 79||80 and above||
+{|
+|-
+! scope="col" |low
+! scope="col" |medium
+! scope="col" |very_high
+|-
+|0 to 24||25 to 79||80 and above
+|}
 
 At any point in time, you can look at the priority groups by GETting them from the following URL:
 
