@@ -31,34 +31,34 @@ import java.util.Map;
  */
 
 public class Send {
-    private final Map<CustomHeaders, List<String>> headerMap = 
+  private final Map<CustomHeaders, List<String>> headerMap = 
             new HashMap<CustomHeaders, List<String>>();
-    private Object body; 
+  private Object body; 
 
-    public static void main(String[] args) {
-        final Send send = new Send();
-        send.body = new Complaint(args[0]); 
-        send.prepareMessage();
-        System.out.println(send.send());
-    }
+  public static void main(String[] args) {
+      final Send send = new Send();
+      send.body = new Complaint(args[0]); 
+      send.prepareMessage();
+      System.out.println(send.send());
+  }
 
-    public void prepareMessage() {
-        final String messageCreator = "message_creator_1";
-        headerMap.put(CustomHeaders.CREATOR, 
+  public void prepareMessage() {
+      final String messageCreator = "message_creator_1";
+      headerMap.put(CustomHeaders.CREATOR, 
             Collections.singletonList(messageCreator));
-    }
+  }
 
-    private Result send() {
-        final BasicMessageSender basicMessageSender = new BasicMessageSender();
-        basicMessageSender.setServerIpAddress("localhost");
-        basicMessageSender.setServerPort(9998);
-        basicMessageSender.setChannelEndpoint("/channels/1.0/complaintStack");
-        basicMessageSender.setObjectBody(body);
-        for (Map.Entry<CustomHeaders, List<String>> entry : headerMap.entrySet()) {
-            basicMessageSender.addHeader(entry.getKey(), entry.getValue());
-        }
-        return basicMessageSender.sendMessage();
-    }
+  private Result send() {
+      final BasicMessageSender basicMessageSender = new BasicMessageSender();
+      basicMessageSender.setServerIpAddress("localhost");
+      basicMessageSender.setServerPort(9998);
+      basicMessageSender.setChannelEndpoint("/channels/1.0/complaintStack");
+      basicMessageSender.setObjectBody(body);
+      for (Map.Entry<CustomHeaders, List<String>> entry : headerMap.entrySet()) {
+          basicMessageSender.addHeader(entry.getKey(), entry.getValue());
+      }
+      return basicMessageSender.sendMessage();
+  }
 }
 </pre>
 
