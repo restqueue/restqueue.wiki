@@ -182,7 +182,7 @@ public class PollingClient extends AbstractPollingMessageConsumer {
 
 The BasicChannelManager has all the functionality you need to perform the administration and configuration on your channels. The following code shows an example of how some of the functionality is used:
 
-
+<pre>
 package your.own.package;
 
 import com.restqueue.framework.client.channelmanagement.BasicChannelManager;
@@ -254,5 +254,5 @@ public class ChannelManager {
         result = basicChannelManager.unRegisterMessageListener("test",null,null);
         System.out.println(result);
     }
-
 }
+</pre>
