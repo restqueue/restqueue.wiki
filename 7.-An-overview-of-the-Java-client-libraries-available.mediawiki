@@ -68,7 +68,7 @@ public class Send {
 
 The BasicMessageConsumer class has all the functionality that you need to get messages from the channel, assign them and remove them. Example code to use this class is shown below:
 
-
+<pre>
 package your.own.package;
 
 import com.restqueue.framework.client.entrywrappers.EntrySummary;
@@ -85,47 +85,45 @@ import java.util.List;
  * Time: 21:05
  */
 public class Retrieve {
-    public static void main(String[] args) throws IOException, ChannelClientException {
-        final Retrieve retrieve = new Retrieve();
-        retrieve.retrieve();
-    }
+  public static void main(String[] args) throws IOException, ChannelClientException {
+      final Retrieve retrieve = new Retrieve();
+      retrieve.retrieve();
+  }
 
-    private void retrieve(){
-        final BasicMessageConsumer basicMessageConsumer = new BasicMessageConsumer();
-        basicMessageConsumer.setChannelEndpoint("/channels/1.0/complaintStack");
-        basicMessageConsumer.setServerIpAddress("localhost");
-        basicMessageConsumer.setServerPort(9998);
+  private void retrieve(){
+      final BasicMessageConsumer basicMessageConsumer = new BasicMessageConsumer();
+      basicMessageConsumer.setChannelEndpoint("/channels/1.0/complaintStack");
+      basicMessageConsumer.setServerIpAddress("localhost");
+      basicMessageConsumer.setServerPort(9998);
 
-        //get the channel contents
-        List<EntrySummary> entrySummaries = basicMessageConsumer.getAllMessages();
+      //get the channel contents
+      List<EntrySummary> entrySummaries = basicMessageConsumer.getAllMessages();
 
-        if(entrySummaries.isEmpty()){
-            System.out.println("There are no messages in the channel");
-            return;
-        }
+      if(entrySummaries.isEmpty()){
+          System.out.println("There are no messages in the channel");
+          return;
+      }
 
-        for (EntrySummary entrySummary : entrySummaries) {
-            System.out.println(entrySummary);
-        }
+      for (EntrySummary entrySummary : entrySummaries) {
+          System.out.println(entrySummary);
+      }
 
-        //get the first message detail
-        basicMessageConsumer.setUrlLocation(entrySummaries.get(0).getLinkUri());
-        final EntryWrapper entryWrapper = basicMessageConsumer.getMessage();
+      //get the first message detail
+      basicMessageConsumer.setUrlLocation(entrySummaries.get(0).getLinkUri());
+      final EntryWrapper entryWrapper = basicMessageConsumer.getMessage();
 
-        System.out.println(entryWrapper);
+      System.out.println(entryWrapper);
 
-        //reserve the message
-        basicMessageConsumer.setETag(entryWrapper.getETag());
-        basicMessageConsumer.setMessageConsumerId("message_consumer_01");
-        basicMessageConsumer.reserveMessage();
+      //reserve the message
+      basicMessageConsumer.setETag(entryWrapper.getETag());
+      basicMessageConsumer.setMessageConsumerId("message_consumer_01");
+      basicMessageConsumer.reserveMessage();
 
-        //delete the message
-        basicMessageConsumer.deleteMessage();
-    }
-
+      //delete the message
+      basicMessageConsumer.deleteMessage();
+  }
 }
-
-
+</pre>
 
 ===Abstract Polling Message Consumer===
 
