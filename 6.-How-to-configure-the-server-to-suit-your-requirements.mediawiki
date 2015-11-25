@@ -160,8 +160,12 @@ The snapshot data is saved to disk at:
 
 In order to be able to group the messages on the channel by priority, you need to set up bands of priority that suit your application. The defaults work very well and are set as follows:
 
- || *low* || *medium* || *high* ||
- ||0 to 32||33 to 65||66 and above||
+{|
+|-
+|low||medium||high
+|-
+|0 to 32||33 to 65||66 and above
+|}
 
 You can set your own priority grouping if these defaults do not work for you. There can be as many groups as you need and they can be named however you like.
 
