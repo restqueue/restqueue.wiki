@@ -6,7 +6,7 @@ Running on your server, you will need Java Standard Edition installed and runnin
 
 ==Download==
 
-Go to the 'Source' link above, and then click 'Browse' and navigate to the 'downloads' folder to download the libraries needed to create and run the server and save them in your Java workspace:
+Go to the 'Code' link above right (which looks like &lt;&gt;), and then browse to the 'downloads' folder to download the libraries needed to create and run the server and save them in your Java workspace:
 
 * The RESTQueue application (run once to generate the server and messaging channels):
  RestQueueApp-{major}.{minor}-jar-with-dependencies.jar
