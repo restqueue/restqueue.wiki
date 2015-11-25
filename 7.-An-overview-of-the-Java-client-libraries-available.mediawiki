@@ -245,12 +245,15 @@ public class ChannelManager {
       result = basicChannelManager.updateSequenceStrategy(SequenceStrategy.GROUPED);
       System.out.println(result);
 
-      //register a new message listener called 'test_listener' to listen for messages in 'batch_01' only, and get the
-      //notifications appended to a file called 'my_notifications'
-      result = basicChannelManager.registerMessageListener("test_listener",new ReturnAddress(ReturnAddressType.LOGFILE, "my_notifications"),"batch_01",null);
+      //register a new message listener called 'test_listener' to listen for 
+      //messages in 'batch_01' only, and get the notifications appended to a 
+      //file called 'my_notifications'
+      result = basicChannelManager.registerMessageListener("test_listener",
+        new ReturnAddress(ReturnAddressType.LOGFILE, "my_notifications"),"batch_01",null);
       System.out.println(result);
 
-      //un-register a message listener called 'test' that is listening for all messages
+      //un-register a message listener called 'test' that is listening for 
+      //all messages
       result = basicChannelManager.unRegisterMessageListener("test",null,null);
       System.out.println(result);
    }
