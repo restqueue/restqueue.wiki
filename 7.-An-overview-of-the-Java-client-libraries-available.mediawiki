@@ -209,7 +209,8 @@ public class ChannelManager {
       basicChannelManager.setServerIpAddress("localhost");
       basicChannelManager.setServerPort(9998);
 
-      //add a new priority group called 'quite_low' which will be from 10 to the next highest one minus one
+      //add a new priority group called 'quite_low' which will be from 10 to 
+      //the next highest one minus one
       Result result = basicChannelManager.addChannelPriority("quite_low", 10);
       System.out.println(result);
 
@@ -233,7 +234,8 @@ public class ChannelManager {
       result = basicChannelManager.updateChannelMaxSize(124);
       System.out.println(result);
 
-      //increment the next message sequence on the channel when the current sequence is 3
+      //increment the next message sequence on the channel when the 
+      //current sequence is 3
       result = basicChannelManager.incrementNextMessageSequence(0);
       System.out.println(result);
 
@@ -242,14 +244,16 @@ public class ChannelManager {
       System.out.println(result);
 
       //set the sequence strategy to "GROUPED"
-      result = basicChannelManager.updateSequenceStrategy(SequenceStrategy.GROUPED);
+      result = basicChannelManager.updateSequenceStrategy(SequenceStrategy.
+            GROUPED);
       System.out.println(result);
 
       //register a new message listener called 'test_listener' to listen for 
       //messages in 'batch_01' only, and get the notifications appended to a 
       //file called 'my_notifications'
       result = basicChannelManager.registerMessageListener("test_listener",
-        new ReturnAddress(ReturnAddressType.LOGFILE, "my_notifications"),"batch_01",null);
+            new ReturnAddress(ReturnAddressType.LOGFILE, "my_notifications"),
+              "batch_01",null);
       System.out.println(result);
 
       //un-register a message listener called 'test' that is listening for 
